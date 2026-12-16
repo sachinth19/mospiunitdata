@@ -1,0 +1,38 @@
+test_that("downloads are recorded and can be verified", {
+  fake_portal()
+  dir <- withr::local_tempdir()
+  suppressMessages(suppressWarnings(download_dataset("DDI-1", dir)))
+  suppressMessages(download_file("DDI-1", "c.csv", dir, overwrite = TRUE))
+  out <- verify_downloads(dir)
+  expect_equal(out$file, c("a b.zip", "c.csv"))
+  expect_equal(out$status, c("ok", "ok"))
+  writeLines("edited", file.path(dir, "c.csv"))
+  unlink(file.path(dir, "a b.zip"))
+  expect_equal(verify_downloads(dir)$status, c("missing", "changed"))
+  expect_error(verify_downloads(withr::local_tempdir()), "No mospi-manifest")
+})
+
+test_that("the dataset list is kept until refreshed", {
+  server <- fake_portal()
+  expect_equal(nrow(list_datasets()), 5)
+  server$stop()
+  expect_equal(nrow(list_datasets("labour")), 3)
+  expect_error(list_datasets(refresh = TRUE))
+})
+
+test_that("extract_files() extracts a zip and refuses unsafe paths", {
+  skip_if(Sys.which("zip") == "")
+  dir <- withr::local_tempdir()
+  withr::local_dir(dir)
+  dir.create("in")
+  writeLines("x", "in/data.txt")
+  writeLines("y", "outside.txt")
+  utils::zip("ok.zip", "in", flags = "-rq9X")
+  out <- extract_files("ok.zip")
+  expect_equal(out, "ok/in/data.txt")
+  expect_equal(readLines(out), "x")
+  withr::with_dir("in", utils::zip("../bad.zip", "../outside.txt",
+                                   flags = "-q9X"))
+  expect_error(extract_files("bad.zip"), "unsafe")
+  expect_error(extract_files("none.zip"), "No file")
+})

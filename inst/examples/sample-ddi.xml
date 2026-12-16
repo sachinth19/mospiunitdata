@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<codeBook version="2.5" ID="SAMPLE" xmlns="ddi:codebook:2_5">
+  <stdyDscr><citation><titlStmt><titl>Made-up sample survey</titl><IDNo>SAMPLE</IDNo></titlStmt></citation></stdyDscr>
+  <fileDscr ID="F1"><fileTxt><fileName>persons.NSDstat</fileName><dimensns><caseQnty>4</caseQnty><varQnty>4</varQnty></dimensns></fileTxt></fileDscr>
+  <fileDscr ID="F2"><fileTxt><fileName>households.NSDstat</fileName><dimensns><caseQnty>2</caseQnty><varQnty>1</varQnty></dimensns></fileTxt></fileDscr>
+  <dataDscr>
+    <var ID="V1" name="state" files="F1" dcml="0" intrvl="discrete"><location StartPos="1" EndPos="2" width="2" RecSegNo="1"/><labl>State</labl><varFormat type="character" schema="other"/></var>
+    <var ID="V2" name="sex" files="F1" dcml="0" intrvl="discrete"><location StartPos="3" EndPos="3" width="1" RecSegNo="1"/><labl>Sex</labl><qstn><qstnLit>Sex of the person</qstnLit></qstn><catgry><catValu>1</catValu><labl>Male</labl><catStat type="freq">1</catStat></catgry><catgry><catValu>2</catValu><labl>Female</labl></catgry><catgry missing="Y"><catValu>Sysmiss</catValu></catgry><varFormat type="numeric" schema="other"/></var>
+    <var ID="V3" name="age" files="F1" dcml="0" intrvl="contin"><location StartPos="4" width="3" RecSegNo="1"/><labl>Age in years</labl><varFormat type="numeric" schema="other"/></var>
+    <var ID="V4" name="weight" files="F1" dcml="2" intrvl="contin"><location StartPos="7" EndPos="12" width="6" RecSegNo="1"/><labl>Survey weight</labl><varFormat type="numeric" schema="other"/></var>
+    <var ID="V5" name="hhsize" files="F2" dcml="0" intrvl="contin"><labl>Household size</labl><varFormat type="numeric" schema="other"/></var>
+  </dataDscr>
+</codeBook>

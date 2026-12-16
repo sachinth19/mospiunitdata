@@ -1,0 +1,31 @@
+Package: mospiunitdata
+Type: Package
+Title: Download Unit-Level Data from the 'MoSPI' Microdata Portal
+Version: 0.1.0
+Authors@R: c(
+    person("Sachin", "Thomas", email = "Sachin.ec96@gmail.com", role = c("aut", "cre")),
+    person("Ministry of Statistics and Programme Implementation, Government of India",
+           role = "cph"))
+Description: Search, list and download survey microdata from the 'MoSPI'
+    Microdata Portal <https://microdata.gov.in>, run by the Ministry of
+    Statistics and Programme Implementation, Government of India. Also reads
+    survey codebooks, searches variables across them, reads fixed-width data files,
+    labels coded values and verifies downloaded files. An API key from the portal is
+    required to list and download data.
+License: MIT + file LICENSE
+URL: https://github.com/sachinth19/mospiunitdata
+BugReports: https://github.com/sachinth19/mospiunitdata/issues
+Encoding: UTF-8
+Depends: R (>= 4.0.0)
+Imports:
+    httr2 (>= 1.0.0),
+    tools,
+    utils,
+    xml2
+Suggests:
+    archive,
+    testthat (>= 3.0.0),
+    webfakes,
+    withr
+Config/testthat/edition: 3
+RoxygenNote: 7.3.1
